@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central do Cliente - Aviso de Vencimento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --card-bg: #fffbf5;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 70% 80%, rgba(212, 160, 23, 0.35) 0%, transparent 60%),
+                        radial-gradient(circle at 20% 20%, rgba(133, 90, 5, 0.25) 0%, transparent 50%),
+                        linear-gradient(135deg, #2b1c04 0%, #0e0a02 100%);
+            background-attachment: fixed;
+            color: #f3f4f6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 48px;
+            background: rgba(14, 10, 2, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(217, 155, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #d99b00 0%, #805c00 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(217, 155, 0, 0.3);
+        }
+
+        .user-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .contract-badge {
+            background-color: rgba(217, 155, 0, 0.1);
+            border: 1px solid rgba(217, 155, 0, 0.3);
+            color: #fcd34d;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        main {
+            padding: 40px;
+            max-width: 1050px;
+            margin: auto;
+            width: 100%;
+        }
+
+        .alert-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #fefce8;
+            color: #854d0e;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid #fef08a;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .apple-master-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 10px 20px rgba(217, 155, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            overflow: hidden;
+            color: var(--text-main);
+            border: 1px solid rgba(217, 155, 0, 0.15);
+        }
+
+        .card-left {
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fffcf7;
+        }
+
+        .card-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .card-left p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .card-right {
+            background: #f7f4ed;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 1px solid #eee8dc;
+        }
+
+        .brand-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f0ede6;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-logo-img {
+            max-width: 180px;
+            height: auto;
+            display: block;
+        }
+
+        .support-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .support-info p {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .contact-item i {
+            color: #b88200;
+            width: 18px;
+        }
+
+        .payment-section {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(217, 155, 0, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-header {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-header i {
+            color: #fcd34d;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 800px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pay-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pay-card h3 {
+            font-size: 16px;
+            color: #fcd34d;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pay-card p {
+            font-size: 13px;
+            color: #d1d5db;
+            margin-bottom: 16px;
+            word-break: break-all;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #e6a800 0%, #b38200 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #22c55e;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        footer {
+            background-color: #090601;
+            border-top: 1px solid rgba(217, 155, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .apple-master-card {
+                grid-template-columns: 1fr;
+            }
+            .card-right {
+                border-left: none;
+                border-top: 1px solid #eee8dc;
+            }
+            header, main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="user-info">
+            <div class="avatar">C</div>
+            <div class="user-name">Cleiton</div>
+        </div>
+        <div class="contract-badge">
+            <i class="fa-solid fa-circle" style="font-size: 8px; color: #22c55e; margin-right: 4px;"></i> Contrato: 09042026-183832-2328
+        </div>
+    </header>
+
+    <main>
+        <div class="apple-master-card">
+            <div class="card-left">
+                <div class="alert-banner">
+                    <i class="fa-solid fa-bell"></i> Aviso de Vencimento de Fatura
+                </div>
+                <h1>Sua conexão está ativa e funcionando normalmente</h1>
+                <p>Olá <strong>Cleiton</strong>, este é um lembrete amigável referente ao seu contrato de assinatura <code>09042026-183832-2328</code>. Utilize as opções abaixo para copiar o código de barras ou o Pix de forma rápida e prática.</p>
+            </div>
+
+            <div class="card-right">
+                <div>
+                    <div class="brand-box">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" alt="Radar Internet Fibra Óptica" class="brand-logo-img" id="radarLogo">
+                    </div>
+                    <div class="support-info">
+                        <h3>Radar Fibra Óptica</h3>
+                        <p>Caso já tenha efetuado o pagamento, por favor desconsidere este aviso.</p>
+                    </div>
+                </div>
+
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i> (94) 9236-1576
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-mobile-screen"></i> (62) 9.3170-268
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-section">
+            <div class="payment-header">
+                <h2><i class="fa-solid fa-barcode"></i> Opções de Pagamento</h2>
+            </div>
+            
+            <div class="payment-grid">
+                <!-- Código de Barras -->
+                <div class="pay-card">
+                    <div>
+                        <h3><i class="fa-solid fa-file-invoice"></i> Código de Barras</h3>
+                        <p id="barcode-text">20890050091205888903640173292901715340000011999</p>
+                    </div>
+                    <button class="btn-action" onclick="copiarTexto('barcode-text', 'Código de barras copiado com sucesso!')">
+                        <i class="fa-regular fa-copy"></i> Copiar Código de Barras
+                    </button>
+                </div>
+
+                <!-- Pix Copia e Cola -->
+                <div class="pay-card">
+                    <div>
+                        <h3><i class="fa-solid fa-qrcode"></i> Pix Copia e Cola</h3>
+                        <p id="pix-text">00020101021226960014br.gov.bcb.pix2574api.developer.btgpactual.com/pc/p/v2/cobv/5fcd8a5adf7b43ec83b9dcf758b2f53b5204000053039865802BR5925V DE A TORRES RADAR COMER6009SAO PAULO62070503***6304F4E2</p>
+                    </div>
+                    <button class="btn-action" onclick="copiarTexto('pix-text', 'Chave Pix Copia e Cola copiada!')">
+                        <i class="fa-regular fa-copy"></i> Copiar QR Code Pix
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast">Texto copiado!</div>
+
+    <footer>
+        <p>Grupo Radar Tecnologia &copy; 2026 — Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        function copiarTexto(elementId, mensagem) {
+            const texto = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(texto).then(() => {
+                mostrarToast(mensagem);
+            }).catch(err => {
+                console.error('Erro ao copiar: ', err);
+            });
+        }
+
+        function mostrarToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.innerText = msg;
+            toast.className = "toast show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
